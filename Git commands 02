@@ -1,0 +1,52 @@
+# Setup
+git init
+git add report.docx
+git commit -m "First draft"
+
+# Each time you edit:
+git add report.docx
+git commit -m "Updated methodology section"
+
+# Good Practice
+# Use this naming inside commit:
+
+"Added literature review"
+"Corrected table data"
+"Final formatting"
+
+# BEST PRACTICE for Word Files
+# Add this file:
+
+.gitattributes
+
+*.docx diff=astextplain
+
+
+# This improves difference tracking slightly.
+# Backup to GitHub
+git remote add origin <repo_url>
+git branch -M main
+git push -u origin main
+
+
+# Now your report is SAFE online.
+# Real Writing Workflow (Daily Use)
+git pull                # get latest
+(edit report)
+git add .
+git commit -m "Worked on results chapter"
+git push
+
+# Recover Old Version
+git log --oneline
+git checkout <commit_id> report.docx
+
+# Best Structure for Research Project
+thesis/
+│
+├── report.md
+├── data/
+├── images/
+├── code/
+├── references.bib
+└── output/
